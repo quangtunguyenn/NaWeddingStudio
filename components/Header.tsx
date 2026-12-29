@@ -4,18 +4,12 @@ import { nav } from '@/lib/data';
 
 export default function Header() {
   const [solid, setSolid] = useState(false);
-  const [hide, setHide] = useState(false);
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState('');
   const burger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    let last = scrollY;
-    const on = () => {
-      const y = scrollY;
-      setSolid(y > 40);
-      if (Math.abs(y - last) > 6) { setHide(y > last && y > 500); last = y; }
-    };
+    const on = () => setSolid(scrollY > 40);
     on();
     addEventListener('scroll', on, { passive: true });
     // Mục đang xem trên menu
@@ -39,7 +33,7 @@ export default function Header() {
     document.documentElement.classList.toggle('menu', open);
     if (!open) return;
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); burger.current?.focus(); } };
-    const mq = matchMedia('(min-width:1021px)');
+    const mq = matchMedia('(min-width:1181px)');
     const shut = () => setOpen(false);
     addEventListener('keydown', key); mq.addEventListener('change', shut);
     return () => { removeEventListener('keydown', key); mq.removeEventListener('change', shut); document.documentElement.classList.remove('menu'); };
@@ -47,13 +41,13 @@ export default function Header() {
 
   const link = ([href, label]: [string, string]) => <a key={href} href={href} aria-current={'#' + at === href ? 'true' : undefined}>{label}</a>;
   return (
-    <header className={['head', solid && 'solid', hide && !open && 'hide'].filter(Boolean).join(' ')} onFocus={e => { if (e.target.matches(':focus-visible')) setHide(false); }}>
+    <header className={solid ? 'head solid' : 'head'}>
       <a className="brand" href="#dau-trang" aria-label="Na Wedding, về đầu trang" onClick={() => setOpen(false)}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/img/bieu-tuong-bac.webp" width={216} height={210} alt="" /></a>
       <button ref={burger} className="burger" type="button" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? 'Đóng' : 'Menu'}</button>
       <nav className="nav" id="nav" aria-label="Chính" onClick={() => setOpen(false)}>
-        <div>{nav.slice(0, 3).map(link)}</div><div>{nav.slice(3).map(link)}<a className="btn" href="#dat-lich">Đặt lịch</a></div>
+        <div>{nav.slice(0, 4).map(link)}</div><div>{nav.slice(4).map(link)}<a className="btn" href="#dat-lich">Đặt lịch</a></div>
       </nav>
     </header>
   );

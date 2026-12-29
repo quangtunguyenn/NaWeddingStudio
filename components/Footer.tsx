@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="places">{shop.places.map(p => (
         <section key={p.name}><h3>{p.name}</h3><p>{p.addr}</p><a className="link" href={p.link} {...ext}>Chỉ đường trên Google Maps</a>
           <iframe src={p.embed} loading="lazy" title={`Bản đồ ${p.name}`} referrerPolicy="no-referrer-when-downgrade" /></section>))}</div>
-      <div className="end"><span>Na Wedding, chụp ảnh cưới Đức Trọng, Lâm Đồng</span><nav aria-label="Cuối trang">{nav.slice(0, 5).map(([h, l]) => <a key={h} href={h}>{l}</a>)}</nav></div>
+      <div className="end"><span>Na Wedding, chụp ảnh cưới Đức Trọng, Lâm Đồng</span><nav aria-label="Cuối trang">{nav.slice(0, -1).map(([h, l]) => <a key={h} href={h}>{l}</a>)}</nav></div>
     </div></footer>
   );
 }

@@ -19,6 +19,9 @@ const load = () => (kit ??= whenIdle().then(() => Promise.all([import('gsap'), i
   return { gsap: g.gsap, ScrollTrigger: s.ScrollTrigger };
 }));
 
+/** Mốc bắt đầu cho phần được giữ lại khi cuộn: ngay dưới thanh menu cố định. */
+export const underBar = () => `top ${getComputedStyle(document.documentElement).getPropertyValue('--bar').trim() || '0px'}`;
+
 /** Dựng hiệu ứng cuộn cho một phần. Mỗi phần chạy ở một nhịp riêng nên không tạo tác vụ dài. */
 export function useScene(root: RefObject<HTMLElement | null>, build: (k: Kit) => void) {
   useEffect(() => {

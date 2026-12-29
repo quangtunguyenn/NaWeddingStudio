@@ -1,11 +1,12 @@
 'use client';
-import { useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { cats, wear, type Wear } from '@/lib/data';
 import { outfits } from '@/lib/picks';
 import Ask from './Ask';
 import Cut from './Cut';
 import Modal from './Modal';
 import Pic, { ratio } from './Pic';
+import { Arrows, useSwipe } from './Swipe';
 
 // Món nào có nhân vật tách nền thì đứng thẳng trên sân khấu, món còn lại dùng ảnh gốc nguyên khung
 const fig: Record<string, [number, number]> = {
@@ -22,15 +23,14 @@ export default function Showroom() {
   const items = useMemo(() => wear.filter(w => !cat || w.cat === cat), [cat]);
   const n = items.length, cur = items[i];
   const go = (d: number) => setI(k => (k + d + n) % n);
-  const x0 = useRef<number | null>(null);
+  const { box, on, step, used } = useSwipe<HTMLDivElement>(go);
   const label = (id: string) => (list.includes(id) ? 'Đã chọn để thử' : 'Chọn để thử');
-  const up = (e: PointerEvent) => { if (x0.current === null) return; const d = e.clientX - x0.current; x0.current = null; if (Math.abs(d) > 45) go(d < 0 ? 1 : -1); };
   return (
-    <section className="show" id="trang-phuc">
+    <section className={fig[cur.id] ? 'show' : 'show framed'} id="trang-phuc">
       <div className="behind" aria-hidden="true">{cats.map(([k]) => <span key={k} className={`disp${cur.cat === k ? ' on' : ''}`}>{word[k]}</span>)}</div>
       <header><h2>Kho trang phục</h2>
         <div className="filter" role="group" aria-label="Lọc trang phục">{[['', 'Tất cả'], ...cats].map(([v, l]) => <button key={v} type="button" aria-pressed={cat === v} onClick={() => { setCat(v); setI(0); }}>{l}</button>)}</div></header>
-      <div className="stage" onPointerDown={e => { x0.current = e.clientX; }} onPointerUp={up} onPointerCancel={() => { x0.current = null; }}>
+      <div className="stage" ref={box} {...on}>
         {items.map((w, k) => {
           let d = k - i; if (n > 3) { if (d > n / 2) d -= n; if (d < -n / 2) d += n; }
           if (Math.abs(d) > 2) return null; // hai món ngoài cùng nạp sẵn, chưa hiện
@@ -38,6 +38,7 @@ export default function Showroom() {
           return <button key={w.id} type="button" tabIndex={d ? -1 : 0} className={`look${d ? '' : ' on'}`} style={{ '--d': d, '--a': Math.abs(d) } as CSSProperties} aria-label={d ? undefined : `Xem kỹ ${w.name}`} aria-hidden={d ? true : undefined}
             onClick={() => (d ? go(d) : setOpen(w))}>{f ? <Cut id={f[0]} alt="" style={{ height: `${f[1]}%` }} /> : <span className="soft" style={{ aspectRatio: ratio(w.imgs[0]) }}><Pic id={w.imgs[0]} alt="" sizes="(max-width:820px) 80vw, 40vw" /></span>}</button>;
         })}
+        <Arrows step={step} used={used} at={i} n={n} what="Món" />
       </div>
       <div className="info" aria-live="polite"><h3 key={cur.id}>{cur.name}</h3><p>{cur.desc}</p>
         <div className="acts"><button className="btn" type="button" aria-pressed={list.includes(cur.id)} onClick={() => outfits.toggle(cur.id)}>{label(cur.id)}</button><button className="link" type="button" onClick={() => setOpen(cur)}>Xem ảnh lớn</button></div></div>

@@ -66,5 +66,5 @@ export const shoots = ([
   ['co-dau', 'beauty', 'Chân dung cô dâu', ['25', '57', '53', '55', '50', '58']],
 ] as [string, string, string, string[]][]).map(([id, kind, name, imgs]) => ({ id, kind, name, imgs: imgs.map(i => i.padStart(2, '0')) }));
 
-export const nav: [string, string][] = [['#bang-gia', 'Bảng giá'], ['#trang-phuc', 'Trang phục'], ['#album', 'Album'], ['#dich-vu', 'Dịch vụ'], ['#khoa-hoc', 'Khóa học'], ['#lien-he', 'Liên hệ']];
+export const nav: [string, string][] = [['#ve-chung-toi', 'Về Na'], ['#bang-gia', 'Bảng giá'], ['#trang-phuc', 'Trang phục'], ['#album', 'Album'], ['#dich-vu', 'Dịch vụ'], ['#quy-trinh', 'Quy trình'], ['#khoa-hoc', 'Khóa học'], ['#lien-he', 'Liên hệ']];
 export const vnd = (n: number) => n.toLocaleString('vi-VN') + 'đ';
